@@ -1,0 +1,38 @@
+const { Pool } = require('pg');
+
+
+// Configuración de la conexión
+const { Pool } = require('pg');
+
+const pool = new Pool({
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: process.env.DB_PORT,
+});
+
+
+// Función asíncrona para verificar la conexión
+async function verificarConexion() {
+  let client;
+
+  try {
+    client = await pool.connect();
+    console.log('Conexión exitosa a PostgreSQL');
+  } catch (err) {
+    console.error('❌❌❌ Error al conectar a PostgreSQL:', err);
+  } finally {
+    // Liberar el cliente si se logró obtener
+    if (client) {
+      client.release();
+    }
+
+    // Cerrar el pool para terminar el script correctamente
+    await pool.end();
+  }
+}
+
+
+// Ejecutar la función
+verificarConexion();
